@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Momify}",
+            "name": "Debug Momify",
+            "target": "Momify",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Momify"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Momify}",
+            "name": "Release Momify",
+            "target": "Momify",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Momify"
+        }
+    ]
+}

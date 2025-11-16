@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/master.swiftdeps"
+  },
+  "/Users/clementwong/Documents/develop/Momify/Sources/MomifyExecutable/main.swift": {
+    "dependencies": "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.d",
+    "object": "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.swift.o",
+    "swiftmodule": "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.swiftdeps",
+    "diagnostics": "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.dia"
+  }
+}

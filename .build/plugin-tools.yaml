@@ -1,0 +1,103 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "AppLib-x86_64-apple-macosx15.0-debug.module": ["<AppLib-x86_64-apple-macosx15.0-debug.module>"]
+  "Momify-x86_64-apple-macosx15.0-debug.exe": ["<Momify-x86_64-apple-macosx15.0-debug.exe>"]
+  "Momify-x86_64-apple-macosx15.0-debug.module": ["<Momify-x86_64-apple-macosx15.0-debug.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<AppLib-x86_64-apple-macosx15.0-debug.module>","<Momify-x86_64-apple-macosx15.0-debug.exe>","<Momify-x86_64-apple-macosx15.0-debug.module>"]
+  "test": ["<AppLib-x86_64-apple-macosx15.0-debug.module>","<Momify-x86_64-apple-macosx15.0-debug.exe>","<Momify-x86_64-apple-macosx15.0-debug.module>"]
+default: "main"
+nodes:
+  "/Users/clementwong/Documents/develop/Momify/Sources/App/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/clementwong/Documents/develop/Momify/Sources/MomifyExecutable/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify":
+    is-mutated: true
+commands:
+  "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/clementwong/Documents/develop/Momify/Sources/App/App.swift","/Users/clementwong/Documents/develop/Momify/Sources/App/ContentView.swift"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/sources"]
+    description: "Write auxiliary file /Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/sources"
+
+  "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify-entitlement.plist"]
+    description: "Write auxiliary file /Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify-entitlement.plist"
+
+  "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/clementwong/Documents/develop/Momify/Sources/MomifyExecutable/main.swift"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/sources"]
+    description: "Write auxiliary file /Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/sources"
+
+  "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/App.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/ContentView.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.swift.o"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.product/Objects.LinkFileList"
+
+  "/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+
+  "<AppLib-x86_64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/App.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/ContentView.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/AppLib.swiftmodule"]
+    outputs: ["<AppLib-x86_64-apple-macosx15.0-debug.module>"]
+
+  "<Momify-x86_64-apple-macosx15.0-debug.exe>":
+    tool: phony
+    inputs: ["<Momify-x86_64-apple-macosx15.0-debug.exe-CodeSigning>"]
+    outputs: ["<Momify-x86_64-apple-macosx15.0-debug.exe>"]
+
+  "<Momify-x86_64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/Momify.swiftmodule"]
+    outputs: ["<Momify-x86_64-apple-macosx15.0-debug.module>"]
+
+  "C.AppLib-x86_64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/clementwong/Documents/develop/Momify/Sources/App/App.swift","/Users/clementwong/Documents/develop/Momify/Sources/App/ContentView.swift","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/sources"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/App.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/ContentView.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/AppLib.swiftmodule"]
+    description: "Compiling Swift Module 'AppLib' (2 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","AppLib","-emit-dependencies","-emit-module","-emit-module-path","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/AppLib.swiftmodule","-output-file-map","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/sources","-I","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules","-target","x86_64-apple-macosx12.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j4","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/include/AppLib-Swift.h","-color-diagnostics","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","momify"]
+
+  "C.Momify-x86_64-apple-macosx15.0-debug.exe":
+    tool: shell
+    inputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/App.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/AppLib.build/ContentView.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.product/Objects.LinkFileList"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify"]
+    description: "Linking ./.build/x86_64-apple-macosx/debug/Momify"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug","-o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify","-module-name","Momify","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_Momify_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx","-target","x86_64-apple-macosx12.0","-Xlinker","-add_ast_path","-Xlinker","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/AppLib.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/Momify.swiftmodule","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.Momify-x86_64-apple-macosx15.0-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify-entitlement.plist"]
+    outputs: ["<Momify-x86_64-apple-macosx15.0-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/x86_64-apple-macosx/debug/Momify"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify-entitlement.plist","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify"]
+
+  "C.Momify-x86_64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/clementwong/Documents/develop/Momify/Sources/MomifyExecutable/main.swift","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/AppLib.swiftmodule","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/sources"]
+    outputs: ["/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/main.swift.o","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/Momify.swiftmodule"]
+    description: "Compiling Swift Module 'Momify' (1 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","Momify","-emit-dependencies","-emit-module","-emit-module-path","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules/Momify.swiftmodule","-output-file-map","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/output-file-map.json","-incremental","-c","@/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Momify.build/sources","-I","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/Modules","-target","x86_64-apple-macosx12.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j4","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/clementwong/Documents/develop/Momify/.build/x86_64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","Momify_main","-color-diagnostics","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.1.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","momify"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/clementwong/Documents/develop/Momify/Sources/App/","/Users/clementwong/Documents/develop/Momify/Sources/MomifyExecutable/","/Users/clementwong/Documents/develop/Momify/Package.swift","/Users/clementwong/Documents/develop/Momify/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+
